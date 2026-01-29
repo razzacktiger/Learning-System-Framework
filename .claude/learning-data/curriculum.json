@@ -1,0 +1,90 @@
+{
+  "$schema": "curriculum",
+  "version": "1.0",
+  "created_at": null,
+  "last_updated": null,
+  
+  "status": "not_started",
+  "current_horizon": null,
+  "pathway": null,
+  
+  "focus": {
+    "immediate": {
+      "skill": null,
+      "command": null,
+      "exercise": null,
+      "goal": null
+    },
+    "short_term": {
+      "skill": null,
+      "project": null,
+      "milestone": null
+    },
+    "medium_term": {
+      "skill": null,
+      "challenge": null,
+      "horizon_target": null
+    }
+  },
+  
+  "steps": [],
+  
+  "adaptations": [],
+  
+  "milestones": [
+    {
+      "name": "First Assessment Complete",
+      "horizon": 1,
+      "criteria": "Complete /session assess",
+      "achieved": false,
+      "achieved_at": null
+    },
+    {
+      "name": "Horizon 1 Complete",
+      "horizon": 1,
+      "criteria": "All Horizon 1 skills at level 2+",
+      "achieved": false,
+      "achieved_at": null
+    },
+    {
+      "name": "First Pattern Mastered",
+      "horizon": 2,
+      "criteria": "One pattern at 'confident' status",
+      "achieved": false,
+      "achieved_at": null
+    },
+    {
+      "name": "Horizon 2 Complete",
+      "horizon": 2,
+      "criteria": "All Horizon 2 skills at level 3+",
+      "achieved": false,
+      "achieved_at": null
+    },
+    {
+      "name": "First Spec Success",
+      "horizon": 4,
+      "criteria": "AI implements spec correctly on first try",
+      "achieved": false,
+      "achieved_at": null
+    },
+    {
+      "name": "Horizon 3 Complete",
+      "horizon": 3,
+      "criteria": "All Horizon 3 skills at level 4+",
+      "achieved": false,
+      "achieved_at": null
+    },
+    {
+      "name": "Code Mastery",
+      "horizon": 4,
+      "criteria": "All skills at level 4+, can teach others",
+      "achieved": false,
+      "achieved_at": null
+    }
+  ],
+  
+  "_meta": {
+    "status": "not_created",
+    "notes": "Curriculum is generated after /session assess based on learner profile"
+  }
+}

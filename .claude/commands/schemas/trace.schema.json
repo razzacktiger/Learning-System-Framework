@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:trace",
+  "title": "trace",
+  "description": "Step-by-step runtime execution tracing to build debugging intuition and state understanding",
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "string",
+      "description": "The code or function to trace, optionally with specific inputs to trace through",
+      "examples": ["processOrder(items)", "the login flow with invalid credentials", "useReducer dispatch"]
+    },
+    "inputs": {
+      "type": "string",
+      "description": "Optional specific inputs or scenarios to trace through",
+      "examples": ["null", "empty array", "{ user: null }"]
+    }
+  },
+  "required": ["target"],
+  "x-workflow": {
+    "aliases": ["/trace"],
+    "requires": {
+      "params": ["target"],
+      "optional_params": ["inputs"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/skills.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills.debugging_intuition.current_level", "skills.debugging_intuition.history"]
+      }
+    ],
+    "instructions": "../Learning-modes/foundation/trace.md"
+  }
+}

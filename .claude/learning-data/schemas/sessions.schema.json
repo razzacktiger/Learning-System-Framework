@@ -1,0 +1,304 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://learning-system-framework/schemas/sessions.schema.json",
+  "title": "Sessions",
+  "description": "Schema for learning session records and statistics",
+  "type": "object",
+  "required": ["$schema", "version", "statistics", "sessions"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "sessions",
+      "description": "Schema identifier"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Schema version (e.g., '1.0')"
+    },
+    "statistics": {
+      "$ref": "#/definitions/sessionStatistics"
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/sessionRecord"
+      },
+      "description": "Array of all session records"
+    }
+  },
+  "definitions": {
+    "iso8601Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 formatted timestamp"
+    },
+    "iso8601TimestampOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO-8601 timestamp or null"
+    },
+    "iso8601Date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO-8601 formatted date"
+    },
+    "iso8601DateOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO-8601 date or null"
+    },
+    "horizon": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Learning horizon (1-4) or null"
+    },
+    "skillLevel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Skill level from 1-5"
+    },
+    "sessionStatistics": {
+      "type": "object",
+      "description": "Aggregated session statistics",
+      "required": [
+        "total_sessions",
+        "total_duration_minutes",
+        "current_streak_days",
+        "longest_streak_days",
+        "sessions_this_week",
+        "sessions_this_month"
+      ],
+      "properties": {
+        "total_sessions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of sessions"
+        },
+        "total_duration_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total time spent in sessions (minutes)"
+        },
+        "current_streak_days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Current consecutive days streak"
+        },
+        "longest_streak_days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Longest consecutive days streak"
+        },
+        "last_session_date": {
+          "$ref": "#/definitions/iso8601DateOrNull"
+        },
+        "sessions_this_week": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sessions in current week"
+        },
+        "sessions_this_month": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sessions in current month"
+        }
+      }
+    },
+    "sessionContent": {
+      "type": "object",
+      "description": "Content covered in session",
+      "properties": {
+        "covered": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": "Topics covered in session"
+        },
+        "insights": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "description": "Key learnings from session"
+        },
+        "patterns_encountered": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "description": "Pattern names encountered"
+        },
+        "mistakes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "description": "Learning opportunities identified"
+        }
+      }
+    },
+    "skillChange": {
+      "type": "object",
+      "description": "Skill level change during session",
+      "required": ["skill", "before", "after"],
+      "properties": {
+        "skill": {
+          "type": "string",
+          "enum": [
+            "code_reading_speed",
+            "js_ts_fluency",
+            "pattern_recognition",
+            "debugging_intuition",
+            "refactoring_ability",
+            "architectural_thinking",
+            "spec_writing_precision"
+          ],
+          "description": "Skill name"
+        },
+        "before": {
+          "$ref": "#/definitions/skillLevel"
+        },
+        "after": {
+          "$ref": "#/definitions/skillLevel"
+        }
+      }
+    },
+    "curriculumStep": {
+      "type": "object",
+      "description": "Curriculum step progress",
+      "required": ["step_id", "status"],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "pattern": "^step-\\d{3}$",
+          "description": "Curriculum step identifier"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["started", "completed", "skipped"],
+          "description": "Step completion status"
+        }
+      }
+    },
+    "sessionRecord": {
+      "type": "object",
+      "description": "Individual session record",
+      "required": ["id", "timestamp", "type"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^session-\\d{4}-\\d{2}-\\d{2}-\\d{3}$",
+          "description": "Unique session identifier"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/iso8601TimestampOrNull"
+        },
+        "duration_minutes": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 480
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Session duration in minutes"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["assessment", "learning", "practice", "review"],
+          "description": "Session type"
+        },
+        "command_used": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^/[a-z_]+$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Command used (e.g., '/examine')"
+        },
+        "topic": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Session topic"
+        },
+        "horizon": {
+          "$ref": "#/definitions/horizon"
+        },
+        "content": {
+          "$ref": "#/definitions/sessionContent"
+        },
+        "skill_changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/skillChange"
+          },
+          "description": "Skill changes during session"
+        },
+        "curriculum_step": {
+          "$ref": "#/definitions/curriculumStep"
+        },
+        "next_recommendation": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Recommended next action"
+        }
+      }
+    }
+  }
+}

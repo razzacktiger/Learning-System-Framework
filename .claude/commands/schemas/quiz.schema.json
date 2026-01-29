@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:quiz",
+  "title": "quiz",
+  "description": "Active recall testing with varied question types, scoring, and spaced repetition scheduling",
+  "type": "object",
+  "properties": {
+    "topic": {
+      "type": "string",
+      "description": "Topic to quiz on - specific topic, 'patterns', 'debug', 'spec', or 'random'",
+      "examples": ["async/await", "patterns", "debug", "spec", "random", "React hooks"]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard", "adaptive"],
+      "default": "adaptive",
+      "description": "Quiz difficulty level - adaptive adjusts based on performance"
+    },
+    "question_count": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 15,
+      "default": 10,
+      "description": "Number of questions in the quiz"
+    }
+  },
+  "required": ["topic"],
+  "x-workflow": {
+    "aliases": ["/quiz"],
+    "requires": {
+      "params": ["topic"],
+      "optional_params": ["difficulty", "question_count"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/quizzes.json",
+      "learning-data/skills.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/quizzes.json",
+        "action": "append",
+        "fields": ["history"]
+      },
+      {
+        "file": "learning-data/quizzes.json",
+        "action": "update",
+        "fields": ["topics[*].attempts", "topics[*].average_score", "topics[*].trend", "spaced_repetition"]
+      },
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills[*].current_level", "skills[*].history"]
+      }
+    ],
+    "instructions": "../Learning-modes/utility/quiz.md"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:refactor",
+  "title": "refactor",
+  "description": "Code improvement practice with smell detection, prioritized refactoring, and before/after analysis",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Working code to refactor and improve",
+      "examples": ["src/utils/dataProcessor.ts", "this long function", "the UserService class"]
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional constraints - what must NOT change during refactoring",
+      "examples": [["public API", "return types"], ["function signature"]]
+    }
+  },
+  "required": ["code"],
+  "x-workflow": {
+    "aliases": ["/refactor"],
+    "requires": {
+      "params": ["code"],
+      "optional_params": ["constraints"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/skills.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills.refactoring_ability.current_level", "skills.refactoring_ability.history"]
+      }
+    ],
+    "instructions": "../Learning-modes/practice/refactor.md"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://learning-system-framework/schemas/skills.schema.json",
+  "title": "Skills",
+  "description": "Schema for current and historical skill levels tracking",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": ["string", "null"],
+      "const": "skills",
+      "description": "Schema identifier"
+    },
+    "version": {
+      "type": ["string", "null"],
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Schema version (e.g., '1.0')"
+    },
+    "last_updated": {
+      "$ref": "#/definitions/iso8601Timestamp"
+    },
+    "current": {
+      "$ref": "#/definitions/currentSkills"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/skillChangeRecord"
+      },
+      "description": "Historical skill change records"
+    },
+    "computed": {
+      "$ref": "#/definitions/computedMetrics"
+    }
+  },
+  "definitions": {
+    "iso8601Timestamp": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO-8601 formatted timestamp (or null if not set)"
+    },
+    "skillLevel": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Skill level from 1 (beginner) to 5 (expert), or null if not assessed"
+    },
+    "confidenceScore": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Confidence percentage (0-100), or null if not assessed"
+    },
+    "skillObject": {
+      "type": ["object", "null"],
+      "description": "Individual skill assessment (null if not yet assessed)",
+      "additionalProperties": true,
+      "properties": {
+        "level": {
+          "$ref": "#/definitions/skillLevel"
+        },
+        "confidence": {
+          "$ref": "#/definitions/confidenceScore"
+        },
+        "last_assessed": {
+          "$ref": "#/definitions/iso8601Timestamp"
+        },
+        "evidence": {
+          "type": ["string", "null"],
+          "maxLength": 500,
+          "description": "Observation from assessment"
+        }
+      }
+    },
+    "currentSkills": {
+      "type": ["object", "null"],
+      "description": "Current skill levels for all 7 core skills (null or empty before assessment)",
+      "additionalProperties": true,
+      "properties": {
+        "code_reading_speed": {
+          "$ref": "#/definitions/skillObject"
+        },
+        "js_ts_fluency": {
+          "$ref": "#/definitions/skillObject"
+        },
+        "pattern_recognition": {
+          "$ref": "#/definitions/skillObject"
+        },
+        "debugging_intuition": {
+          "$ref": "#/definitions/skillObject"
+        },
+        "refactoring_ability": {
+          "$ref": "#/definitions/skillObject"
+        },
+        "architectural_thinking": {
+          "$ref": "#/definitions/skillObject"
+        },
+        "spec_writing_precision": {
+          "$ref": "#/definitions/skillObject"
+        }
+      }
+    },
+    "skillChangeRecord": {
+      "type": "object",
+      "description": "Record of a skill level change",
+      "additionalProperties": true,
+      "properties": {
+        "timestamp": {
+          "$ref": "#/definitions/iso8601Timestamp"
+        },
+        "skill": {
+          "type": ["string", "null"],
+          "enum": [
+            "code_reading_speed",
+            "js_ts_fluency",
+            "pattern_recognition",
+            "debugging_intuition",
+            "refactoring_ability",
+            "architectural_thinking",
+            "spec_writing_precision",
+            null
+          ],
+          "description": "Skill name"
+        },
+        "previous_level": {
+          "$ref": "#/definitions/skillLevel"
+        },
+        "new_level": {
+          "$ref": "#/definitions/skillLevel"
+        },
+        "trigger": {
+          "type": ["string", "null"],
+          "maxLength": 200,
+          "description": "What caused the change"
+        },
+        "session_id": {
+          "type": ["string", "null"],
+          "pattern": "^session-\\d{4}-\\d{2}-\\d{2}-\\d{3}$",
+          "description": "Reference to session"
+        }
+      }
+    },
+    "computedMetrics": {
+      "type": ["object", "null"],
+      "description": "Computed skill metrics (null or fields null before assessment)",
+      "additionalProperties": true,
+      "properties": {
+        "average_level": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Average skill level (null if not computed)"
+        },
+        "current_horizon": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Current learning horizon (1-4), or null if not determined"
+        },
+        "strongest_skill": {
+          "type": ["string", "null"],
+          "enum": [
+            "code_reading_speed",
+            "js_ts_fluency",
+            "pattern_recognition",
+            "debugging_intuition",
+            "refactoring_ability",
+            "architectural_thinking",
+            "spec_writing_precision",
+            null
+          ],
+          "description": "Highest-level skill (null if not assessed)"
+        },
+        "weakest_skill": {
+          "type": ["string", "null"],
+          "enum": [
+            "code_reading_speed",
+            "js_ts_fluency",
+            "pattern_recognition",
+            "debugging_intuition",
+            "refactoring_ability",
+            "architectural_thinking",
+            "spec_writing_precision",
+            null
+          ],
+          "description": "Lowest-level skill (null if not assessed)"
+        },
+        "velocity": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Skill points gained per week (null if not computed)"
+        }
+      }
+    }
+  }
+}

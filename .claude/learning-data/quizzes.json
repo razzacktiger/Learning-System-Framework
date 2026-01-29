@@ -1,0 +1,57 @@
+{
+  "$schema": "quizzes",
+  "version": "1.0",
+  "last_updated": null,
+  
+  "statistics": {
+    "total_quizzes": 0,
+    "average_score": null,
+    "best_topic": null,
+    "worst_topic": null,
+    "improvement_trend": null
+  },
+  
+  "by_topic": {
+    "patterns": {
+      "attempts": 0,
+      "average_score": null,
+      "last_attempt": null,
+      "trend": null
+    },
+    "code_reading": {
+      "attempts": 0,
+      "average_score": null,
+      "last_attempt": null,
+      "trend": null
+    },
+    "debugging": {
+      "attempts": 0,
+      "average_score": null,
+      "last_attempt": null,
+      "trend": null
+    },
+    "architecture": {
+      "attempts": 0,
+      "average_score": null,
+      "last_attempt": null,
+      "trend": null
+    },
+    "js_ts_syntax": {
+      "attempts": 0,
+      "average_score": null,
+      "last_attempt": null,
+      "trend": null
+    }
+  },
+  
+  "quizzes": [],
+  
+  "spaced_repetition": {
+    "due_for_review": [],
+    "next_review_dates": {}
+  },
+  
+  "_meta": {
+    "notes": "Quiz history is updated by /quiz command"
+  }
+}

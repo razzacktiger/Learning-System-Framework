@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:progress",
+  "title": "progress",
+  "description": "View comprehensive skill tracking, progress visualization, and personalized recommendations",
+  "type": "object",
+  "properties": {
+    "focus": {
+      "type": "string",
+      "description": "Empty for general review, specific skill name, 'roadmap' for full path, or 'adapt' to check re-assessment needs",
+      "examples": ["", "pattern_recognition", "roadmap", "adapt", "js_ts_fluency"]
+    }
+  },
+  "required": [],
+  "x-workflow": {
+    "aliases": ["/progress"],
+    "requires": {
+      "params": [],
+      "optional_params": ["focus"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/learner-profile.json",
+      "learning-data/skills.json",
+      "learning-data/sessions.json",
+      "learning-data/patterns.json",
+      "learning-data/quizzes.json",
+      "learning-data/curriculum.json",
+      "learning-data/metrics.json"
+    ],
+    "state_writes": [],
+    "read_only": true,
+    "instructions": "../Learning-modes/utility/progress.md"
+  }
+}

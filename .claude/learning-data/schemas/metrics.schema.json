@@ -1,0 +1,358 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://learning-system-framework/schemas/metrics.schema.json",
+  "title": "Metrics",
+  "description": "Schema for computed analytics, engagement metrics, progress tracking, and insights",
+  "type": "object",
+  "required": [
+    "$schema",
+    "version",
+    "engagement",
+    "progress",
+    "predictions",
+    "insights",
+    "weekly_snapshots"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "metrics",
+      "description": "Schema identifier"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Schema version (e.g., '1.0')"
+    },
+    "last_computed": {
+      "$ref": "#/definitions/iso8601TimestampOrNull"
+    },
+    "engagement": {
+      "$ref": "#/definitions/engagementMetrics"
+    },
+    "progress": {
+      "$ref": "#/definitions/progressMetrics"
+    },
+    "predictions": {
+      "$ref": "#/definitions/predictionsData"
+    },
+    "insights": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/insight"
+      },
+      "description": "Generated insights"
+    },
+    "weekly_snapshots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/weeklySnapshot"
+      },
+      "description": "Historical weekly snapshots"
+    }
+  },
+  "definitions": {
+    "iso8601Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 formatted timestamp"
+    },
+    "iso8601TimestampOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO-8601 timestamp or null"
+    },
+    "iso8601Date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO-8601 formatted date"
+    },
+    "iso8601DateOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO-8601 date or null"
+    },
+    "horizon": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "Learning horizon (1-4)"
+    },
+    "horizonOrNull": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Learning horizon (1-4) or null"
+    },
+    "skillLevel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Skill level (1-5)"
+    },
+    "skillLevelOrNull": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Skill level (1-5) or null"
+    },
+    "percentageScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Percentage (0-100)"
+    },
+    "percentageScoreOrNull": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Percentage (0-100) or null"
+    },
+    "numberOrNull": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Number or null"
+    },
+    "integerOrNull": {
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Integer or null"
+    },
+    "trendDirection": {
+      "type": "string",
+      "enum": ["accelerating", "stable", "slowing"],
+      "description": "Trend direction"
+    },
+    "trendDirectionOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": ["accelerating", "stable", "slowing"]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Trend direction or null"
+    },
+    "insightType": {
+      "type": "string",
+      "enum": ["strength", "weakness", "trend", "recommendation"],
+      "description": "Type of insight"
+    },
+    "engagementMetrics": {
+      "type": "object",
+      "description": "Engagement metrics",
+      "required": [
+        "sessions_per_week_avg",
+        "session_duration_avg_minutes",
+        "days_since_last_session",
+        "completion_rate",
+        "consistency_score"
+      ],
+      "properties": {
+        "sessions_per_week_avg": {
+          "$ref": "#/definitions/numberOrNull"
+        },
+        "session_duration_avg_minutes": {
+          "$ref": "#/definitions/numberOrNull"
+        },
+        "days_since_last_session": {
+          "$ref": "#/definitions/integerOrNull"
+        },
+        "completion_rate": {
+          "$ref": "#/definitions/percentageScoreOrNull"
+        },
+        "consistency_score": {
+          "$ref": "#/definitions/percentageScoreOrNull"
+        }
+      }
+    },
+    "horizonProgress": {
+      "type": "object",
+      "description": "Horizon progress tracking",
+      "required": ["started_at", "current", "horizons_completed"],
+      "properties": {
+        "started_at": {
+          "$ref": "#/definitions/horizonOrNull"
+        },
+        "current": {
+          "$ref": "#/definitions/horizonOrNull"
+        },
+        "horizons_completed": {
+          "$ref": "#/definitions/integerOrNull"
+        }
+      }
+    },
+    "velocityMetric": {
+      "type": "object",
+      "description": "Velocity measurement",
+      "required": ["weekly_average", "trend"],
+      "properties": {
+        "weekly_average": {
+          "$ref": "#/definitions/numberOrNull"
+        },
+        "trend": {
+          "$ref": "#/definitions/trendDirectionOrNull"
+        }
+      }
+    },
+    "progressMetrics": {
+      "type": "object",
+      "description": "Progress metrics",
+      "required": ["days_since_start", "horizon_progress", "skill_velocity", "patterns_velocity"],
+      "properties": {
+        "days_since_start": {
+          "$ref": "#/definitions/integerOrNull"
+        },
+        "horizon_progress": {
+          "$ref": "#/definitions/horizonProgress"
+        },
+        "skill_velocity": {
+          "$ref": "#/definitions/velocityMetric"
+        },
+        "patterns_velocity": {
+          "$ref": "#/definitions/velocityMetric"
+        }
+      }
+    },
+    "predictionsData": {
+      "type": "object",
+      "description": "Future predictions",
+      "required": [
+        "estimated_horizon_2_date",
+        "estimated_horizon_3_date",
+        "estimated_horizon_4_date",
+        "confidence"
+      ],
+      "properties": {
+        "estimated_horizon_2_date": {
+          "$ref": "#/definitions/iso8601DateOrNull"
+        },
+        "estimated_horizon_3_date": {
+          "$ref": "#/definitions/iso8601DateOrNull"
+        },
+        "estimated_horizon_4_date": {
+          "$ref": "#/definitions/iso8601DateOrNull"
+        },
+        "confidence": {
+          "$ref": "#/definitions/percentageScoreOrNull"
+        }
+      }
+    },
+    "insight": {
+      "type": "object",
+      "description": "Generated insight",
+      "required": ["type", "message", "data_points", "generated_at"],
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/insightType"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Insight message"
+        },
+        "data_points": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": "Supporting data references"
+        },
+        "generated_at": {
+          "$ref": "#/definitions/iso8601Timestamp"
+        }
+      }
+    },
+    "skillsSnapshot": {
+      "type": "object",
+      "description": "Snapshot of skill levels",
+      "additionalProperties": {
+        "$ref": "#/definitions/skillLevelOrNull"
+      }
+    },
+    "weeklySnapshot": {
+      "type": "object",
+      "description": "Weekly progress snapshot",
+      "required": [
+        "week_start",
+        "sessions_count",
+        "total_duration_minutes",
+        "skills_snapshot",
+        "patterns_count",
+        "quiz_average"
+      ],
+      "properties": {
+        "week_start": {
+          "$ref": "#/definitions/iso8601Date"
+        },
+        "sessions_count": {
+          "$ref": "#/definitions/integerOrNull"
+        },
+        "total_duration_minutes": {
+          "$ref": "#/definitions/integerOrNull"
+        },
+        "skills_snapshot": {
+          "$ref": "#/definitions/skillsSnapshot"
+        },
+        "patterns_count": {
+          "$ref": "#/definitions/integerOrNull"
+        },
+        "quiz_average": {
+          "$ref": "#/definitions/percentageScoreOrNull"
+        }
+      }
+    }
+  }
+}

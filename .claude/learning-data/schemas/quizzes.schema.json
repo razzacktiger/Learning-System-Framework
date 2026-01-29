@@ -1,0 +1,316 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://learning-system-framework/schemas/quizzes.schema.json",
+  "title": "Quizzes",
+  "description": "Schema for quiz history, performance tracking, and spaced repetition",
+  "type": "object",
+  "required": ["$schema", "version", "statistics", "by_topic", "quizzes", "spaced_repetition"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "quizzes",
+      "description": "Schema identifier"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Schema version (e.g., '1.0')"
+    },
+    "last_updated": {
+      "$ref": "#/definitions/iso8601TimestampOrNull"
+    },
+    "statistics": {
+      "$ref": "#/definitions/quizStatistics"
+    },
+    "by_topic": {
+      "$ref": "#/definitions/topicPerformance"
+    },
+    "quizzes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/quizRecord"
+      },
+      "description": "Array of all quiz records"
+    },
+    "spaced_repetition": {
+      "$ref": "#/definitions/spacedRepetition"
+    }
+  },
+  "definitions": {
+    "iso8601Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 formatted timestamp"
+    },
+    "iso8601TimestampOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO-8601 timestamp or null"
+    },
+    "iso8601Date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO-8601 formatted date"
+    },
+    "percentageScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Score percentage (0-100)"
+    },
+    "percentageScoreOrNull": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Score percentage (0-100) or null"
+    },
+    "numberOrNull": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Number or null"
+    },
+    "topicName": {
+      "type": "string",
+      "enum": ["patterns", "code_reading", "debugging", "architecture", "js_ts_syntax"],
+      "description": "Quiz topic name"
+    },
+    "topicNameOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": ["patterns", "code_reading", "debugging", "architecture", "js_ts_syntax"]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Quiz topic name or null"
+    },
+    "trendDirection": {
+      "type": "string",
+      "enum": ["improving", "stable", "declining"],
+      "description": "Performance trend direction"
+    },
+    "trendDirectionOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": ["improving", "stable", "declining"]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Performance trend direction or null"
+    },
+    "quizStatistics": {
+      "type": "object",
+      "description": "Aggregated quiz statistics",
+      "required": ["total_quizzes", "average_score", "best_topic", "worst_topic", "improvement_trend"],
+      "properties": {
+        "total_quizzes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of quizzes taken"
+        },
+        "average_score": {
+          "$ref": "#/definitions/percentageScoreOrNull"
+        },
+        "best_topic": {
+          "$ref": "#/definitions/topicNameOrNull"
+        },
+        "worst_topic": {
+          "$ref": "#/definitions/topicNameOrNull"
+        },
+        "improvement_trend": {
+          "$ref": "#/definitions/numberOrNull"
+        }
+      }
+    },
+    "topicStats": {
+      "type": "object",
+      "description": "Statistics for a single topic",
+      "required": ["attempts", "average_score", "last_attempt", "trend"],
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of quiz attempts"
+        },
+        "average_score": {
+          "$ref": "#/definitions/percentageScoreOrNull"
+        },
+        "last_attempt": {
+          "$ref": "#/definitions/iso8601TimestampOrNull"
+        },
+        "trend": {
+          "$ref": "#/definitions/trendDirectionOrNull"
+        }
+      }
+    },
+    "topicPerformance": {
+      "type": "object",
+      "description": "Performance breakdown by topic",
+      "required": ["patterns", "code_reading", "debugging", "architecture", "js_ts_syntax"],
+      "properties": {
+        "patterns": {
+          "$ref": "#/definitions/topicStats"
+        },
+        "code_reading": {
+          "$ref": "#/definitions/topicStats"
+        },
+        "debugging": {
+          "$ref": "#/definitions/topicStats"
+        },
+        "architecture": {
+          "$ref": "#/definitions/topicStats"
+        },
+        "js_ts_syntax": {
+          "$ref": "#/definitions/topicStats"
+        }
+      }
+    },
+    "quizQuestion": {
+      "type": "object",
+      "description": "Individual quiz question result",
+      "required": ["question", "correct", "time_seconds"],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Question text"
+        },
+        "correct": {
+          "type": "boolean",
+          "description": "Whether answer was correct"
+        },
+        "time_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "Time taken to answer (seconds)"
+        }
+      }
+    },
+    "quizRecord": {
+      "type": "object",
+      "description": "Individual quiz record",
+      "required": [
+        "id",
+        "timestamp",
+        "topic",
+        "questions_count",
+        "correct_count",
+        "score_percent",
+        "duration_seconds",
+        "session_id",
+        "questions",
+        "weak_areas_identified",
+        "follow_up_recommendation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^quiz-\\d{4}-\\d{2}-\\d{2}-\\d{3}$",
+          "description": "Unique quiz identifier"
+        },
+        "timestamp": {
+          "$ref": "#/definitions/iso8601Timestamp"
+        },
+        "topic": {
+          "$ref": "#/definitions/topicName"
+        },
+        "questions_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Total number of questions"
+        },
+        "correct_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of correct answers"
+        },
+        "score_percent": {
+          "$ref": "#/definitions/percentageScore"
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Total quiz duration (seconds)"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^session-\\d{4}-\\d{2}-\\d{2}-\\d{3}$",
+          "description": "Related session ID"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/quizQuestion"
+          },
+          "minItems": 1,
+          "description": "Array of question results"
+        },
+        "weak_areas_identified": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": "Areas needing improvement"
+        },
+        "follow_up_recommendation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Recommended follow-up action"
+        }
+      }
+    },
+    "spacedRepetition": {
+      "type": "object",
+      "description": "Spaced repetition scheduling",
+      "required": ["due_for_review", "next_review_dates"],
+      "properties": {
+        "due_for_review": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/topicName"
+          },
+          "uniqueItems": true,
+          "description": "Topics due for review"
+        },
+        "next_review_dates": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/iso8601Date"
+          },
+          "description": "Next review date per topic"
+        }
+      }
+    }
+  }
+}

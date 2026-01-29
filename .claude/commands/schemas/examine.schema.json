@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:examine",
+  "title": "examine",
+  "description": "Deep code reading and examination through active engagement and structured analysis",
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "string",
+      "description": "The code, file path, or component to examine",
+      "examples": ["src/utils/auth.ts", "the useEffect hook in App.tsx", "this function"]
+    }
+  },
+  "required": ["target"],
+  "x-workflow": {
+    "aliases": ["/examine"],
+    "requires": {
+      "params": ["target"],
+      "optional_params": [],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/skills.json",
+      "learning-data/curriculum.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills.code_reading_speed.current_level", "skills.code_reading_speed.history"]
+      },
+      {
+        "file": "learning-data/patterns.json",
+        "action": "append",
+        "fields": ["learning_log"]
+      }
+    ],
+    "instructions": "../Learning-modes/foundation/examine.md"
+  }
+}

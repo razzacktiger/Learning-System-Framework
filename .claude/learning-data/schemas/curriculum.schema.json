@@ -1,0 +1,434 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://learning-system-framework/schemas/curriculum.schema.json",
+  "title": "Curriculum",
+  "description": "Schema for personalized learning path, steps, adaptations, and milestones",
+  "type": "object",
+  "required": [
+    "$schema",
+    "version",
+    "status",
+    "focus",
+    "steps",
+    "adaptations",
+    "milestones"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "curriculum",
+      "description": "Schema identifier"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Schema version (e.g., '1.0')"
+    },
+    "created_at": {
+      "$ref": "#/definitions/iso8601TimestampOrNull"
+    },
+    "last_updated": {
+      "$ref": "#/definitions/iso8601TimestampOrNull"
+    },
+    "status": {
+      "$ref": "#/definitions/curriculumStatus"
+    },
+    "current_horizon": {
+      "$ref": "#/definitions/horizonOrNull"
+    },
+    "pathway": {
+      "$ref": "#/definitions/pathwayTypeOrNull"
+    },
+    "focus": {
+      "$ref": "#/definitions/focusAreas"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/curriculumStep"
+      },
+      "description": "Ordered list of curriculum steps"
+    },
+    "adaptations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/adaptationRecord"
+      },
+      "description": "History of curriculum adaptations"
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/milestone"
+      },
+      "description": "Achievement milestones"
+    }
+  },
+  "definitions": {
+    "iso8601Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 formatted timestamp"
+    },
+    "iso8601TimestampOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO-8601 timestamp or null"
+    },
+    "horizon": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "Learning horizon (1-4)"
+    },
+    "horizonOrNull": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Learning horizon (1-4) or null"
+    },
+    "curriculumStatus": {
+      "type": "string",
+      "enum": ["not_started", "in_progress", "completed"],
+      "description": "Overall curriculum status"
+    },
+    "stepStatus": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "completed", "skipped"],
+      "description": "Individual step status"
+    },
+    "pathwayType": {
+      "type": "string",
+      "enum": ["balanced", "speed_reader", "pattern_master", "debugger_focus", "architect_track"],
+      "description": "Learning pathway type"
+    },
+    "pathwayTypeOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": ["balanced", "speed_reader", "pattern_master", "debugger_focus", "architect_track"]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Learning pathway type or null"
+    },
+    "adaptationType": {
+      "type": "string",
+      "enum": ["added_step", "removed_step", "reordered", "accelerated", "slowed"],
+      "description": "Type of curriculum adaptation"
+    },
+    "stringOrNull": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "String value or null"
+    },
+    "immediateFocus": {
+      "type": "object",
+      "description": "Immediate focus area",
+      "properties": {
+        "skill": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target skill"
+        },
+        "command": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^/[a-z_]+$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Command to use"
+        },
+        "exercise": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exercise description"
+        },
+        "goal": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Session goal"
+        }
+      }
+    },
+    "shortTermFocus": {
+      "type": "object",
+      "description": "Short-term focus area",
+      "properties": {
+        "skill": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target skill"
+        },
+        "project": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Project to work on"
+        },
+        "milestone": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target milestone"
+        }
+      }
+    },
+    "mediumTermFocus": {
+      "type": "object",
+      "description": "Medium-term focus area",
+      "properties": {
+        "skill": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target skill"
+        },
+        "challenge": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Challenge description"
+        },
+        "horizon_target": {
+          "$ref": "#/definitions/horizonOrNull"
+        }
+      }
+    },
+    "focusAreas": {
+      "type": "object",
+      "description": "Current focus areas at different time horizons",
+      "required": ["immediate", "short_term", "medium_term"],
+      "properties": {
+        "immediate": {
+          "$ref": "#/definitions/immediateFocus"
+        },
+        "short_term": {
+          "$ref": "#/definitions/shortTermFocus"
+        },
+        "medium_term": {
+          "$ref": "#/definitions/mediumTermFocus"
+        }
+      }
+    },
+    "curriculumStep": {
+      "type": "object",
+      "description": "Individual curriculum step",
+      "required": [
+        "id",
+        "order",
+        "title",
+        "description",
+        "why",
+        "how",
+        "success_criteria",
+        "status",
+        "related_sessions",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^step-\\d{3}$",
+          "description": "Unique step identifier"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Step order in sequence"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Step title"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Step description"
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Connection to gap/goal"
+        },
+        "how": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Command + context"
+        },
+        "success_criteria": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Success criteria"
+        },
+        "status": {
+          "$ref": "#/definitions/stepStatus"
+        },
+        "started_at": {
+          "$ref": "#/definitions/iso8601TimestampOrNull"
+        },
+        "completed_at": {
+          "$ref": "#/definitions/iso8601TimestampOrNull"
+        },
+        "related_sessions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^session-\\d{4}-\\d{2}-\\d{2}-\\d{3}$"
+          },
+          "uniqueItems": true,
+          "description": "Related session IDs"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Additional notes"
+        }
+      }
+    },
+    "adaptationRecord": {
+      "type": "object",
+      "description": "Record of curriculum adaptation",
+      "required": ["timestamp", "type", "reason", "details"],
+      "properties": {
+        "timestamp": {
+          "$ref": "#/definitions/iso8601Timestamp"
+        },
+        "type": {
+          "$ref": "#/definitions/adaptationType"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Reason for adaptation"
+        },
+        "details": {
+          "type": "object",
+          "description": "Change specifics"
+        }
+      }
+    },
+    "milestone": {
+      "type": "object",
+      "description": "Achievement milestone",
+      "required": ["name", "horizon", "criteria", "achieved", "achieved_at"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Milestone name"
+        },
+        "horizon": {
+          "$ref": "#/definitions/horizonOrNull"
+        },
+        "criteria": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Achievement criteria"
+        },
+        "achieved": {
+          "type": "boolean",
+          "description": "Whether milestone was achieved"
+        },
+        "achieved_at": {
+          "$ref": "#/definitions/iso8601TimestampOrNull"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:pattern",
+  "title": "pattern",
+  "description": "Learn and recognize design patterns through problem-first teaching and active practice",
+  "type": "object",
+  "properties": {
+    "pattern_or_code": {
+      "type": "string",
+      "description": "A pattern name to learn, code to identify patterns within, or a problem to find the right pattern for",
+      "examples": ["Factory", "Observer", "this useContext code", "how to handle multiple similar objects"]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["learn", "identify", "apply"],
+      "default": "learn",
+      "description": "Mode of engagement - learn a pattern, identify patterns in code, or apply to a problem"
+    }
+  },
+  "required": ["pattern_or_code"],
+  "x-workflow": {
+    "aliases": ["/pattern"],
+    "requires": {
+      "params": ["pattern_or_code"],
+      "optional_params": ["mode"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/patterns.json",
+      "learning-data/skills.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/patterns.json",
+        "action": "update",
+        "fields": ["patterns[*].status", "patterns[*].confidence", "learning_log"]
+      },
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills.pattern_recognition.current_level", "skills.pattern_recognition.history"]
+      }
+    ],
+    "instructions": "../Learning-modes/analysis/pattern.md"
+  }
+}

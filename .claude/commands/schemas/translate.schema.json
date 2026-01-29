@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:translate",
+  "title": "translate",
+  "description": "Bridge JavaScript/TypeScript concepts to Python mental models and vice versa",
+  "type": "object",
+  "properties": {
+    "code_or_concept": {
+      "type": "string",
+      "description": "JS/TS code to translate to Python mental model, a JS/TS concept to explain via Python, or Python code to show the JS/TS equivalent",
+      "examples": ["array.map().filter()", "async/await", "Promise.all", "list comprehension in JS"]
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["js-to-python", "python-to-js", "auto"],
+      "default": "auto",
+      "description": "Translation direction - defaults to auto-detect"
+    }
+  },
+  "required": ["code_or_concept"],
+  "x-workflow": {
+    "aliases": ["/translate"],
+    "requires": {
+      "params": ["code_or_concept"],
+      "optional_params": ["direction"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/learner-profile.json",
+      "learning-data/skills.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills.js_ts_fluency.current_level", "skills.js_ts_fluency.history"]
+      }
+    ],
+    "instructions": "../Learning-modes/foundation/translate.md"
+  }
+}

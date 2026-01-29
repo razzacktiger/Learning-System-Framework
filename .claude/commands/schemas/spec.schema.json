@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:spec",
+  "title": "spec",
+  "description": "Technical specification writing training - the end goal skill for AI-assisted development",
+  "type": "object",
+  "properties": {
+    "feature": {
+      "type": "string",
+      "description": "Feature to spec, existing spec to review, or 'practice' for exercises",
+      "examples": ["user authentication", "shopping cart", "practice", "review my API spec"]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["write", "review", "practice"],
+      "default": "write",
+      "description": "Mode of engagement - write a new spec, review existing, or practice exercises"
+    }
+  },
+  "required": ["feature"],
+  "x-workflow": {
+    "aliases": ["/spec"],
+    "requires": {
+      "params": ["feature"],
+      "optional_params": ["mode"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/skills.json",
+      "learning-data/curriculum.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills.spec_writing_precision.current_level", "skills.spec_writing_precision.history"]
+      },
+      {
+        "file": "learning-data/curriculum.json",
+        "action": "update",
+        "fields": ["steps[*].status"]
+      }
+    ],
+    "instructions": "../Learning-modes/practice/spec.md"
+  }
+}

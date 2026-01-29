@@ -1,0 +1,45 @@
+{
+  "$schema": "metrics",
+  "version": "1.0",
+  "last_computed": null,
+  
+  "engagement": {
+    "sessions_per_week_avg": null,
+    "session_duration_avg_minutes": null,
+    "days_since_last_session": null,
+    "completion_rate": null,
+    "consistency_score": null
+  },
+  
+  "progress": {
+    "days_since_start": null,
+    "horizon_progress": {
+      "started_at": null,
+      "current": null,
+      "horizons_completed": 0
+    },
+    "skill_velocity": {
+      "weekly_average": null,
+      "trend": null
+    },
+    "patterns_velocity": {
+      "weekly_average": null,
+      "trend": null
+    }
+  },
+  
+  "predictions": {
+    "estimated_horizon_2_date": null,
+    "estimated_horizon_3_date": null,
+    "estimated_horizon_4_date": null,
+    "confidence": null
+  },
+  
+  "insights": [],
+  
+  "weekly_snapshots": [],
+  
+  "_meta": {
+    "notes": "Metrics are recomputed after each session"
+  }
+}

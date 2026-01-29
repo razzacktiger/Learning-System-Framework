@@ -1,0 +1,297 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://learning-system-framework/schemas/patterns.schema.json",
+  "title": "Patterns",
+  "description": "Schema for pattern vocabulary and mastery tracking",
+  "type": "object",
+  "required": ["$schema", "version", "summary", "patterns", "learning_log"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "patterns",
+      "description": "Schema identifier"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Schema version (e.g., '1.0')"
+    },
+    "last_updated": {
+      "$ref": "#/definitions/iso8601TimestampOrNull"
+    },
+    "summary": {
+      "$ref": "#/definitions/patternSummary"
+    },
+    "patterns": {
+      "$ref": "#/definitions/patternCollection"
+    },
+    "learning_log": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/learningLogEntry"
+      },
+      "description": "Chronological log of pattern learning events"
+    }
+  },
+  "definitions": {
+    "iso8601Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 formatted timestamp"
+    },
+    "iso8601TimestampOrNull": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO-8601 timestamp or null"
+    },
+    "patternStatus": {
+      "type": "string",
+      "enum": ["confident", "familiar", "encountered", "not_seen"],
+      "description": "Pattern mastery status"
+    },
+    "patternCategory": {
+      "type": "string",
+      "enum": ["foundational", "structural", "behavioral", "functional", "framework-specific", "modern"],
+      "description": "Pattern category"
+    },
+    "patternSummary": {
+      "type": "object",
+      "description": "Summary counts by status",
+      "required": ["total_tracked", "confident", "familiar", "encountered", "not_seen"],
+      "properties": {
+        "total_tracked": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total patterns tracked"
+        },
+        "confident": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Patterns with confident status"
+        },
+        "familiar": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Patterns with familiar status"
+        },
+        "encountered": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Patterns with encountered status"
+        },
+        "not_seen": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Patterns not yet seen"
+        }
+      }
+    },
+    "patternObject": {
+      "type": "object",
+      "description": "Individual pattern tracking",
+      "required": [
+        "category",
+        "status",
+        "times_practiced",
+        "related_sessions"
+      ],
+      "properties": {
+        "category": {
+          "$ref": "#/definitions/patternCategory"
+        },
+        "status": {
+          "$ref": "#/definitions/patternStatus"
+        },
+        "date_first_seen": {
+          "$ref": "#/definitions/iso8601TimestampOrNull"
+        },
+        "date_confident": {
+          "$ref": "#/definitions/iso8601TimestampOrNull"
+        },
+        "key_insight": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Key learning insight"
+        },
+        "recognition_cue": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Cue for recognizing pattern"
+        },
+        "times_practiced": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Practice count"
+        },
+        "last_practiced": {
+          "$ref": "#/definitions/iso8601TimestampOrNull"
+        },
+        "related_sessions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^session-\\d{4}-\\d{2}-\\d{2}-\\d{3}$"
+          },
+          "uniqueItems": true,
+          "description": "Related session IDs"
+        }
+      }
+    },
+    "patternCollection": {
+      "type": "object",
+      "description": "All 16 tracked patterns",
+      "required": [
+        "module_pattern",
+        "factory_pattern",
+        "singleton_pattern",
+        "observer_pattern",
+        "adapter_pattern",
+        "decorator_pattern",
+        "facade_pattern",
+        "composite_pattern",
+        "strategy_pattern",
+        "command_pattern",
+        "state_pattern",
+        "iterator_pattern",
+        "middleware_pattern",
+        "higher_order_functions",
+        "react_hooks_pattern",
+        "dependency_injection"
+      ],
+      "properties": {
+        "module_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "factory_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "singleton_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "observer_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "adapter_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "decorator_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "facade_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "composite_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "strategy_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "command_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "state_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "iterator_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "middleware_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "higher_order_functions": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "react_hooks_pattern": {
+          "$ref": "#/definitions/patternObject"
+        },
+        "dependency_injection": {
+          "$ref": "#/definitions/patternObject"
+        }
+      }
+    },
+    "learningLogEntry": {
+      "type": "object",
+      "description": "Pattern learning event",
+      "required": ["timestamp", "pattern", "event", "session_id"],
+      "properties": {
+        "timestamp": {
+          "$ref": "#/definitions/iso8601TimestampOrNull"
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "module_pattern",
+            "factory_pattern",
+            "singleton_pattern",
+            "observer_pattern",
+            "adapter_pattern",
+            "decorator_pattern",
+            "facade_pattern",
+            "composite_pattern",
+            "strategy_pattern",
+            "command_pattern",
+            "state_pattern",
+            "iterator_pattern",
+            "middleware_pattern",
+            "higher_order_functions",
+            "react_hooks_pattern",
+            "dependency_injection"
+          ],
+          "description": "Pattern name"
+        },
+        "event": {
+          "type": "string",
+          "enum": ["first_seen", "practiced", "mastered"],
+          "description": "Learning event type"
+        },
+        "session_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^session-\\d{4}-\\d{2}-\\d{2}-\\d{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Related session ID"
+        },
+        "notes": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Event notes"
+        }
+      }
+    }
+  }
+}

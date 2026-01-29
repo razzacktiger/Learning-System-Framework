@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:write",
+  "title": "write",
+  "description": "Guided coding practice with scaffolded implementation and iterative improvement",
+  "type": "object",
+  "properties": {
+    "task": {
+      "type": "string",
+      "description": "What the learner wants to implement",
+      "examples": ["a debounce function", "React form validation", "an async queue processor"]
+    },
+    "approach": {
+      "type": "string",
+      "enum": ["skeleton", "blank-slate", "auto"],
+      "default": "auto",
+      "description": "Implementation approach - skeleton provides structure, blank-slate starts from scratch"
+    }
+  },
+  "required": ["task"],
+  "x-workflow": {
+    "aliases": ["/write"],
+    "requires": {
+      "params": ["task"],
+      "optional_params": ["approach"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/skills.json",
+      "learning-data/curriculum.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills[*].current_level", "skills[*].history"]
+      },
+      {
+        "file": "learning-data/curriculum.json",
+        "action": "update",
+        "fields": ["steps[*].status"]
+      }
+    ],
+    "instructions": "../Learning-modes/practice/write.md"
+  }
+}

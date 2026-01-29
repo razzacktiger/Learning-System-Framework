@@ -1,0 +1,36 @@
+{
+  "$schema": "learner-profile",
+  "version": "1.0",
+  "created_at": null,
+  "last_updated": null,
+  
+  "identity": {
+    "name": null,
+    "learning_goal": null,
+    "target_timeline": null
+  },
+  
+  "background": {
+    "primary_language": null,
+    "experience_years": null,
+    "familiar_frameworks": [],
+    "education": null
+  },
+  
+  "tags": {
+    "background": [],
+    "learning_style": [],
+    "challenges": []
+  },
+  
+  "preferences": {
+    "session_length": "medium",
+    "pace": "moderate",
+    "focus_areas": []
+  },
+  
+  "_meta": {
+    "status": "not_assessed",
+    "notes": "Run /session assess to populate this profile"
+  }
+}

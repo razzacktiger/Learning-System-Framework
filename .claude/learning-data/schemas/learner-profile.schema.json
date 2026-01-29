@@ -1,0 +1,208 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://learning-system-framework/schemas/learner-profile.schema.json",
+  "title": "Learner Profile",
+  "description": "Schema for learner identity, background, tags, and preferences",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": ["string", "null"],
+      "const": "learner-profile",
+      "description": "Schema identifier"
+    },
+    "version": {
+      "type": ["string", "null"],
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Schema version (e.g., '1.0')"
+    },
+    "created_at": {
+      "$ref": "#/definitions/iso8601Timestamp"
+    },
+    "last_updated": {
+      "$ref": "#/definitions/iso8601Timestamp"
+    },
+    "identity": {
+      "$ref": "#/definitions/identity"
+    },
+    "background": {
+      "$ref": "#/definitions/background"
+    },
+    "tags": {
+      "$ref": "#/definitions/tags"
+    },
+    "preferences": {
+      "$ref": "#/definitions/preferences"
+    }
+  },
+  "definitions": {
+    "iso8601Timestamp": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "ISO-8601 formatted timestamp (or null if not set)"
+    },
+    "identity": {
+      "type": ["object", "null"],
+      "description": "Learner identity information (null or fields null before initial setup)",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": ["string", "null"],
+          "maxLength": 100,
+          "description": "Learner's name (optional)"
+        },
+        "learning_goal": {
+          "type": ["string", "null"],
+          "maxLength": 500,
+          "description": "What the learner wants to achieve"
+        },
+        "target_timeline": {
+          "type": ["string", "null"],
+          "maxLength": 50,
+          "description": "Target timeline (e.g., '3 months')"
+        }
+      }
+    },
+    "background": {
+      "type": ["object", "null"],
+      "description": "Learner's technical background (null or fields null before assessment)",
+      "additionalProperties": true,
+      "properties": {
+        "primary_language": {
+          "type": ["string", "null"],
+          "maxLength": 50,
+          "description": "Primary programming language (e.g., 'Python')"
+        },
+        "experience_years": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 50
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Years of programming experience"
+        },
+        "familiar_frameworks": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 50
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "List of familiar frameworks"
+        },
+        "education": {
+          "type": ["string", "null"],
+          "maxLength": 100,
+          "description": "Education background (e.g., 'self-taught', 'CS degree')"
+        }
+      }
+    },
+    "tags": {
+      "type": ["object", "null"],
+      "description": "Categorized tags for learner profiling (null or empty arrays before profiling)",
+      "additionalProperties": true,
+      "properties": {
+        "background": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Background-related tags (e.g., 'PYTHON_BACKGROUND', 'JS_NOVICE')"
+        },
+        "learning_style": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Learning style tags (e.g., 'HANDS_ON', 'VISUAL_LEARNER')"
+        },
+        "challenges": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Challenge/difficulty tags (e.g., 'TUTORIAL_HELL', 'OVERWHELMED')"
+        }
+      }
+    },
+    "preferences": {
+      "type": ["object", "null"],
+      "description": "Learning preferences (null or fields null before preferences set)",
+      "additionalProperties": true,
+      "properties": {
+        "session_length": {
+          "type": ["string", "null"],
+          "enum": ["short", "medium", "long", null],
+          "description": "Preferred session length"
+        },
+        "pace": {
+          "type": ["string", "null"],
+          "enum": ["slow", "moderate", "fast", null],
+          "description": "Learning pace preference"
+        },
+        "focus_areas": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Skill names to prioritize"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:compare",
+  "title": "compare",
+  "description": "Compare implementations to learn trade-off thinking and architectural decision-making",
+  "type": "object",
+  "properties": {
+    "implementations": {
+      "type": "string",
+      "description": "Two code snippets to compare, one snippet with request for alternatives, or a problem to see different solutions",
+      "examples": ["callbacks vs promises", "class vs functional component", "these two implementations of caching"]
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["readability", "performance", "testability", "extensibility", "maintainability"]
+      },
+      "description": "Optional specific criteria to focus the comparison on"
+    }
+  },
+  "required": ["implementations"],
+  "x-workflow": {
+    "aliases": ["/compare"],
+    "requires": {
+      "params": ["implementations"],
+      "optional_params": ["criteria"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/skills.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills.architectural_thinking.current_level", "skills.architectural_thinking.history"]
+      }
+    ],
+    "instructions": "../Learning-modes/analysis/compare.md"
+  }
+}

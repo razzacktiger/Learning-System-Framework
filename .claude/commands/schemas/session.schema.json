@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:session",
+  "title": "session",
+  "description": "Start or continue a structured learning session with assessment, planning, and progress tracking",
+  "type": "object",
+  "properties": {
+    "topic": {
+      "type": "string",
+      "description": "Topic to focus on, 'assess' for skill assessment, or 'continue' to resume from last session",
+      "examples": ["assess", "continue", "async/await", "React hooks", "error handling"]
+    }
+  },
+  "required": ["topic"],
+  "x-workflow": {
+    "aliases": ["/session"],
+    "requires": {
+      "params": ["topic"],
+      "optional_params": [],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/learner-profile.json",
+      "learning-data/skills.json",
+      "learning-data/curriculum.json",
+      "learning-data/sessions.json",
+      "learning-data/patterns.json",
+      "learning-data/metrics.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/sessions.json",
+        "action": "update",
+        "fields": ["statistics.total_sessions", "statistics.streak_days", "statistics.last_session_date"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills[*].current_level", "skills[*].history", "computed"]
+      },
+      {
+        "file": "learning-data/curriculum.json",
+        "action": "update",
+        "fields": ["steps[*].status", "adaptations"]
+      },
+      {
+        "file": "learning-data/learner-profile.json",
+        "action": "update",
+        "fields": ["identity", "tags", "preferences"]
+      },
+      {
+        "file": "learning-data/metrics.json",
+        "action": "update",
+        "fields": ["*"]
+      }
+    ],
+    "instructions": "../Learning-modes/utility/session.md"
+  }
+}

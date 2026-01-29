@@ -1,0 +1,198 @@
+{
+  "$schema": "patterns",
+  "version": "1.0",
+  "last_updated": null,
+  
+  "summary": {
+    "total_tracked": 16,
+    "confident": 0,
+    "familiar": 0,
+    "encountered": 0,
+    "not_seen": 16
+  },
+  
+  "patterns": {
+    "module_pattern": {
+      "category": "foundational",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "factory_pattern": {
+      "category": "foundational",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "singleton_pattern": {
+      "category": "foundational",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "observer_pattern": {
+      "category": "foundational",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "adapter_pattern": {
+      "category": "structural",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "decorator_pattern": {
+      "category": "structural",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "facade_pattern": {
+      "category": "structural",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "composite_pattern": {
+      "category": "structural",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "strategy_pattern": {
+      "category": "behavioral",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "command_pattern": {
+      "category": "behavioral",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "state_pattern": {
+      "category": "behavioral",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "iterator_pattern": {
+      "category": "behavioral",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "middleware_pattern": {
+      "category": "modern",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "higher_order_functions": {
+      "category": "modern",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "react_hooks_pattern": {
+      "category": "modern",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    },
+    "dependency_injection": {
+      "category": "modern",
+      "status": "not_seen",
+      "date_first_seen": null,
+      "date_confident": null,
+      "key_insight": null,
+      "recognition_cue": null,
+      "times_practiced": 0,
+      "last_practiced": null,
+      "related_sessions": []
+    }
+  },
+  
+  "learning_log": [],
+  
+  "_meta": {
+    "notes": "Pattern progress is updated by /pattern command"
+  }
+}

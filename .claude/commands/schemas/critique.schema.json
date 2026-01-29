@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "command:critique",
+  "title": "critique",
+  "description": "Structured code review with rubric-based evaluation and prioritized feedback",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Code to review - can be the learner's own code or code they're studying",
+      "examples": ["src/components/UserList.tsx", "this async function", "my implementation of fetchData"]
+    },
+    "focus": {
+      "type": "string",
+      "enum": ["all", "correctness", "readability", "performance", "security", "testability"],
+      "default": "all",
+      "description": "Optional focus area for the review"
+    }
+  },
+  "required": ["code"],
+  "x-workflow": {
+    "aliases": ["/critique"],
+    "requires": {
+      "params": ["code"],
+      "optional_params": ["focus"],
+      "state": []
+    },
+    "state_reads": [
+      "learning-data/skills.json"
+    ],
+    "state_writes": [
+      {
+        "file": "learning-data/sessions.json",
+        "action": "append",
+        "fields": ["sessions"]
+      },
+      {
+        "file": "learning-data/skills.json",
+        "action": "update",
+        "fields": ["skills[*].current_level", "skills[*].history"]
+      }
+    ],
+    "instructions": "../Learning-modes/analysis/critique.md"
+  }
+}

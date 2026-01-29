@@ -1,0 +1,20 @@
+{
+  "$schema": "sessions",
+  "version": "1.0",
+  
+  "statistics": {
+    "total_sessions": 0,
+    "total_duration_minutes": 0,
+    "current_streak_days": 0,
+    "longest_streak_days": 0,
+    "last_session_date": null,
+    "sessions_this_week": 0,
+    "sessions_this_month": 0
+  },
+  
+  "sessions": [],
+  
+  "_meta": {
+    "notes": "Sessions are automatically logged by learning commands"
+  }
+}

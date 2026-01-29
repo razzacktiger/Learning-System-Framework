@@ -1,0 +1,61 @@
+{
+  "$schema": "skills",
+  "version": "1.0",
+  "last_updated": "2026-01-27T23:24:06.138Z",
+  "current": {
+    "code_reading_speed": {
+      "level": 2,
+      "confidence": null,
+      "last_assessed": "2026-01-27T23:24:06.137Z",
+      "evidence": null
+    },
+    "js_ts_fluency": {
+      "level": null,
+      "confidence": null,
+      "last_assessed": null,
+      "evidence": null
+    },
+    "pattern_recognition": {
+      "level": null,
+      "confidence": null,
+      "last_assessed": null,
+      "evidence": null
+    },
+    "debugging_intuition": {
+      "level": null,
+      "confidence": null,
+      "last_assessed": null,
+      "evidence": null
+    },
+    "refactoring_ability": {
+      "level": null,
+      "confidence": null,
+      "last_assessed": null,
+      "evidence": null
+    },
+    "architectural_thinking": {
+      "level": null,
+      "confidence": null,
+      "last_assessed": null,
+      "evidence": null
+    },
+    "spec_writing_precision": {
+      "level": null,
+      "confidence": null,
+      "last_assessed": null,
+      "evidence": null
+    }
+  },
+  "history": [],
+  "computed": {
+    "average_level": null,
+    "current_horizon": null,
+    "strongest_skill": null,
+    "weakest_skill": null,
+    "velocity": null
+  },
+  "_meta": {
+    "status": "not_assessed",
+    "notes": "Run /session assess to populate skill levels"
+  }
+}

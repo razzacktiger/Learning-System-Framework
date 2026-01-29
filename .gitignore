@@ -1,0 +1,5 @@
+# Build artifacts only (templates stay in repo!)
+.claude/core/node_modules/
+.claude/core/dist/
+sandboxes/
+.DS_Store
